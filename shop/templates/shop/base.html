@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}DRF Shop{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'shop/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a href="{% url 'products' %}" class="brand-logo">🛒 DRF SHOP</a>
+    <nav class="nav-menu">
+      <a href="{% url 'products' %}" class="nav-btn {% if request.resolver_match.url_name == 'products' or request.resolver_match.url_name == 'home' %}active{% endif %}">Продукция</a>
+      <a href="{% url 'our_goods' %}" class="nav-btn {% if request.resolver_match.url_name == 'our_goods' %}active{% endif %}">Наши товары</a>
+      <a href="{% url 'services' %}" class="nav-btn {% if request.resolver_match.url_name == 'services' %}active{% endif %}">Услуги</a>
+      <a href="{% url 'about' %}" class="nav-btn {% if request.resolver_match.url_name == 'about' %}active{% endif %}">О нас</a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,65 @@
+{% extends "shop/base.html" %}
+{% block title %}О нас{% endblock %}
+{% block content %}
+<h1 class="page-title">О нас</h1>
+<div id="about-content"></div>
+{% endblock %}
+{% block scripts %}
+<script>
+(async () => {
+  const box = document.getElementById("about-content");
+  try {
+    const response = await fetch("/api/about/");
+    if (!response.ok) throw new Error("API error");
+    const data = await response.json();
+    if (!data.company_name) {
+      box.className = "empty-msg";
+      box.textContent = "Админкадан «О нас» бөлүмүнө маалымат киргизиңиз.";
+      return;
+    }
+    const card = document.createElement("section");
+    card.className = "about-box";
+    if (data.banner_image) {
+      const img = document.createElement("img");
+      img.src = data.banner_image;
+      img.alt = data.company_name;
+      card.appendChild(img);
+    }
+    const title = document.createElement("h2");
+    title.className = "item-title";
+    title.style.fontSize = "24px";
+    title.textContent = data.company_name;
+    card.appendChild(title);
+    if (data.subtitle) {
+      const subtitle = document.createElement("p");
+      subtitle.className = "item-price";
+      subtitle.style.cssText = "font-size:15px; margin-bottom:12px;";
+      subtitle.textContent = data.subtitle;
+      card.appendChild(subtitle);
+    }
+    const about = document.createElement("p");
+    about.className = "item-desc";
+    about.style.fontSize = "16px";
+    about.textContent = data.about_text || "";
+    card.appendChild(about);
+    const contacts = document.createElement("div");
+    contacts.className = "about-contacts";
+    if (data.phone) {
+      const phone = document.createElement("p");
+      phone.textContent = "Телефон: " + data.phone;
+      contacts.appendChild(phone);
+    }
+    if (data.address) {
+      const address = document.createElement("p");
+      address.textContent = "Дареги: " + data.address;
+      contacts.appendChild(address);
+    }
+    card.appendChild(contacts);
+    box.appendChild(card);
+  } catch (error) {
+    box.className = "empty-msg";
+    box.textContent = "Маалыматты жүктөө мүмкүн болгон жок. Серверди текшериңиз.";
+  }
+})();
+</script>
+{% endblock %}

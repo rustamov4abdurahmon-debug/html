@@ -1,0 +1,55 @@
+{% extends "shop/base.html" %}
+{% block title %}Услуги{% endblock %}
+{% block content %}
+<h1 class="page-title">Услуги</h1>
+<div id="services-list" class="cards-grid"></div>
+{% endblock %}
+{% block scripts %}
+<script>
+(async () => {
+  const box = document.getElementById("services-list");
+  try {
+    const response = await fetch("/api/services/");
+    if (!response.ok) throw new Error("API error");
+    const items = await response.json();
+    if (!items.length) {
+      box.className = "empty-msg";
+      box.textContent = "Админкадан «Услуги» бөлүмүнө кызмат кошуңуз.";
+      return;
+    }
+    items.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "item-card";
+      if (item.image) {
+        const img = document.createElement("img");
+        img.src = item.image;
+        img.alt = item.title || "";
+        card.appendChild(img);
+      }
+      const body = document.createElement("div");
+      body.className = "item-card-body";
+      const details = document.createElement("div");
+      const title = document.createElement("div");
+      title.className = "item-title";
+      title.textContent = item.title || "";
+      const desc = document.createElement("p");
+      desc.className = "item-desc";
+      desc.textContent = item.description || "";
+      details.append(title, desc);
+      body.appendChild(details);
+      if (item.price) {
+        const price = document.createElement("div");
+        price.className = "item-price";
+        price.textContent = item.price;
+        body.appendChild(price);
+      }
+      card.appendChild(body);
+      box.appendChild(card);
+    });
+  } catch (error) {
+    box.className = "empty-msg";
+    box.textContent = "Маалыматты жүктөө мүмкүн болгон жок. Серверди текшериңиз.";
+  }
+})();
+</script>
+{% endblock %}
