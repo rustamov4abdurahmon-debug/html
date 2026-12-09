@@ -1,0 +1,291 @@
+
+.logo{
+    text-decoration: none;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.btn1{
+    text-decoration: none;
+    background-color: #073137; 
+    border: none;
+    color: white;
+    padding: 15px 32px;
+    text-align: center;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 12px;
+    margin-left: 30px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.f-bar{
+    background: #2A7B9B;
+    background: linear-gradient(90deg,rgba(42, 123, 155, 1) 0%,
+    rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
+    margin-left: 5px;
+    margin-right: 8px;
+    /* border-radius: 12px; */
+    display: flex;
+    justify-content: space-around;
+}
+.f-text{
+    margin-top: 25px;
+    background-color: #c7e0ea;
+    height: 70px;
+}
+.txt1{
+    font-size: 50px;
+    text-align: center;
+    margin-top: 10px;
+    color: #073137;
+
+}
+.all-block{
+    display: flex;
+    justify-content: center;
+}
+
+/* cards */
+.cards{
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    
+    
+}
+.card-1{
+    background-color: #2A7B9B;
+    width: 480px;
+    height: 500px;
+    border: black solid 3px;
+    margin-left: 5px;
+    margin-right: 5px;
+    /* border-radius: 25px; */
+}
+
+.txt-header{
+    text-align: center;
+}
+.card-header{
+    width: 100%;
+    height: auto;
+    background-color: silver;
+}
+.img1-card1{
+    width: 100px;
+    height: 100px;
+    border-radius: 20px;
+    float: left;
+    margin-right: 8px;
+}
+.list1{
+    list-style: none;
+}
+
+.fx-box{
+    display: flex;
+    justify-content: space-around;
+    margin-right: 85px;
+}
+.ol-li{
+    color: rgb(16, 240, 240);
+    font-size: 16px;
+}
+
+.li-ul{
+    color: rgb(98, 244, 93);
+    font-size: 16px;
+}
+.footer-card{
+    background-color: black;
+    block-size: 200px;
+    /* height: 44%; */
+}
+.fot-txt{
+    color: white;
+    text-align: center
+}
+.foot-img{
+    width: 100%;
+    height: 20px;
+    
+}
+.logos{
+    width: 60px;
+    height: 60px; 
+}
+
+.lstfoot{
+    list-style: none;
+}
+.lstfoot{
+    display: flex;
+    justify-content: space-around;
+    margin-right: 45px;
+}
+
+/* card2 */
+.img-card2{
+    width: 150px;
+    height: 150px;
+    margin-left: 3px;
+    border-radius: 15px;
+    margin-top: 10px;
+}
+.img-txt{
+    display: flex;
+    justify-content: center;
+    
+}
+
+.img-hover{
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+.img-hover:hover{
+    transform: scale(1.1);
+}
+.card2-fot-img{
+    margin-top: 27px;
+}
+/* card3 */
+.eczotic{
+    list-style: none;
+    padding: 0;
+}
+.eczotic li{
+    padding: 10px 30px;
+    background: linear-gradient(to left, #f8ab8d 0%,white, #f8ab8d);
+    border-bottom: 1px solid rgb(128, 128, 128);
+    font-size: 20px;
+    box-shadow: 0 5px 5px 0 rgba(0,0,0, .2);
+    margin-bottom: 5px;
+    color: #506a6b;
+}
+.eczotic li:last-child{
+    border-bottom: none;
+}
+.img-fotcard3{
+    margin-top: 15px;
+}
+/* Section */
+section{
+    background-color: silver;
+}
+.allsection{
+    margin-top: 35px;
+}
+
+.sect-card1{
+    width: 300px;
+    height: 250px;
+    background-color: aliceblue;
+}
+.sect-img{
+    width: 100%;
+    height: 100px;
+}
+.pro-cards{
+    display: flex;
+    justify-content: space-between;
+    margin-left: 20px;
+    margin-right: 20px; 
+}
+.li-crd {
+    text-align: center;
+    margin-right: 20px;
+    margin-left: -20px;  
+}
+.crd-foot{
+    list-style: none;
+    color: #073137;
+}
+/* disain */
+
+.progs{
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.img-disain{
+    display: flex;
+    justify-content: space-evenly;
+}
+.img-disainer{
+    width: 200px;
+    height: 200px;
+    background-color: black;
+    border-radius: 20px;
+}
+/* about-cotainer */
+.about_container {
+    width: 74%;
+    margin: 50px auto;
+    text-align: center;
+}
+.about_container img{
+    max-width: 100%;
+}
+.about_container p{
+    margin-top: 50px;
+}
+.about_container h1{
+    margin-top: 40px;
+}
+.vline{
+    width: 80%;
+    height: 8px;
+    background-color: aliceblue;
+}
+/* footer */
+.footer{
+    background-color: black;
+    margin-bottom: 10px;
+}
+
+.list-in-foot{
+    display: flex;
+    justify-content: space-around;
+}
+.lst-foots{
+    list-style: none;
+    color: wheat;
+    margin-bottom: 10px;
+}
+
+.contact{
+    vertical-align: middle;
+    margin-left: -50pxpx;
+    width: 55px;
+}
+.span-txt{
+    margin-left: 5px;
+}
+
+/* 2 sector */
+.number{
+    width: 50px;
+    height: 50px;
+    vertical-align: middle;
+}
+.phone{
+    text-decoration: none;
+    color: wheat;
+}
+.towns{
+    text-decoration: none;
+    color: wheat;
+    font-size: 25px;
+}
+
+.naws-foot{
+    color: wheat;
+    font-size: 25px;
+}
+
+.end-txt{
+    text-align: center;
+}
