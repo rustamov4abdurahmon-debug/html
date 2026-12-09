@@ -1,0 +1,76 @@
+
+{% extends "shop/base.html" %}
+
+{% block title %}Услуги{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Услуги</h1>
+
+<div id="services-list" class="cards-grid">
+    <p>Загрузка услуг...</p>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+fetch("/api/services/")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Ошибка загрузки");
+        }
+        return response.json();
+    })
+    .then(items => {
+        const box = document.getElementById("services-list");
+
+        if (!items.length) {
+            box.className = "";
+            box.innerHTML = `
+                <div class="empty-msg">
+                    Админкадан «Услуги» бөлүмүнө кызмат кошуңуз.
+                </div>
+            `;
+            return;
+        }
+
+        box.innerHTML = items.map(item => `
+            <div class="item-card">
+
+                ${item.image
+                    ? `<img src="${item.image}" alt="${item.title}">`
+                    : ""
+                }
+
+                <div class="item-card-body">
+                    <div>
+                        <div class="item-title">
+                            ${item.title}
+                        </div>
+
+                        <p class="item-desc">
+                            ${item.description || ""}
+                        </p>
+                    </div>
+
+                    ${item.price
+                        ? `<div class="item-price">${item.price}</div>`
+                        : ""
+                    }
+                </div>
+
+            </div>
+        `).join("");
+    })
+    .catch(error => {
+        console.error(error);
+
+        document.getElementById("services-list").innerHTML = `
+            <div class="empty-msg">
+                Услугаларды жүктөөдө ката кетти.
+            </div>
+        `;
+    });
+</script>
+{% endblock %}
